@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarMc Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#06131a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:
+    linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.88)),
+    url('https://images.unsplash.com/photo-1607853202273-797f1c22a38e?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    filter:blur(2px);
+    z-index:-2;
+}
+
+/* GLOW */
+
+.glow{
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:#00f2ff22;
+    border-radius:50%;
+    filter:blur(120px);
+    top:-200px;
+    right:-150px;
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    padding:22px 8%;
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,.35);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.navbar a:hover{
+    color:#53f6ff;
+}
+
+/* HERO */
+
+.hero{
+    width:100%;
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.logo{
+    width:320px;
+    max-width:90%;
+    margin-bottom:25px;
+    filter:
+    drop-shadow(0 0 25px #00eeff88)
+    drop-shadow(0 0 45px #00eeff55);
+}
+
+.hero-title{
+    font-size:72px;
+    font-weight:800;
+    color:#53f6ff;
+    text-shadow:0 0 20px #00ffff;
+}
+
+.hero-text{
+    margin-top:10px;
+    color:#d2ffff;
+    font-size:20px;
+}
+
+/* SERVER BOXES */
+
+.server-boxes{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:45px;
+}
+
+.box{
+    background:rgba(0,0,0,.45);
+    border:2px solid rgba(0,255,255,.12);
+    width:340px;
+    padding:30px;
+    border-radius:24px;
+    backdrop-filter:blur(14px);
+    transition:.35s;
+    box-shadow:0 0 30px rgba(0,255,255,.08);
+}
+
+.box:hover{
+    transform:translateY(-6px);
+    border-color:#00ffff;
+}
+
+.box h2{
+    font-size:28px;
+    margin-bottom:12px;
+    color:#53f6ff;
+}
+
+.box p{
+    color:#d6ffff;
+    line-height:1.6;
+}
+
+.box button{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s;
+    background:linear-gradient(45deg,#00d9ff,#00ffe5);
+    color:black;
+}
+
+.box button:hover{
+    transform:scale(1.03);
+}
+
+/* SECTION */
+
+.section{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+    margin-bottom:100px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:54px;
+    margin-bottom:50px;
+    color:#53f6ff;
+    text-shadow:0 0 18px #00ffff;
+}
+
+/* RANKS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:rgba(8,18,24,.92);
+    border-radius:24px;
+    overflow:hidden;
+    border:2px solid rgba(0,255,255,.12);
+    transition:.35s;
+    box-shadow:0 0 35px rgba(0,255,255,.06);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#00ffff;
+}
+
+.rank-top{
+    background:linear-gradient(135deg,#00cfff,#00fff2);
+    padding:28px;
+    text-align:center;
+    color:black;
+}
+
+.rank-top h3{
+    font-size:42px;
+    font-weight:800;
+}
+
+.price{
+    font-size:25px;
+    font-weight:800;
+    margin-top:8px;
+}
+
+.rank-content{
+    padding:20px;
+}
+
+/* FIXED IMAGE SIZE */
+
+.rank-img{
+    width:100%;
+    max-width:320px;
+    display:block;
+    margin:auto;
+    margin-bottom:30px;
+    image-rendering:pixelated;
+}
+
+/* LIST */
+
+.rank-content ul{
+    list-style:none;
+}
+
+.rank-content ul li{
+    margin-bottom:14px;
+    padding-left:24px;
+    position:relative;
+    color:#d7ffff;
+}
+
+.rank-content ul li::before{
+    content:'✔';
+    position:absolute;
+    left:0;
+    color:#00ffff;
+}
+
+/* BUTTON */
+
+.buy-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    margin-top:25px;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00e1ff,#00ffbf);
+    color:black;
+    transition:.3s;
+}
+
+.buy-btn:hover{
+    transform:scale(1.03);
+}
+
+/* RULES */
+
+.rules-box{
+    background:rgba(0,0,0,.45);
+    padding:40px;
+    border-radius:25px;
+    border:2px solid rgba(0,255,255,.12);
+    backdrop-filter:blur(10px);
+}
+
+.rules-box ul{
+    list-style:none;
+}
+
+.rules-box ul li{
+    margin-bottom:18px;
+    font-size:18px;
+    color:#d6ffff;
+}
+
+/* FOOTER */
+
+.footer{
+    padding:45px;
+    text-align:center;
+    background:#020d11;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer h2{
+    color:#53f6ff;
+    margin-bottom:15px;
+}
+
+.footer p{
+    color:#b9f8ff;
+    line-height:1.7;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .navbar{
+        gap:18px;
+        flex-wrap:wrap;
+        padding:18px;
+    }
+
+    .hero-title{
+        font-size:48px;
+    }
+
+    .section-title{
+        font-size:38px;
+    }
+
+    .rank-top h3{
+        font-size:32px;
+    }
+
+    .box{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+    <a href="#home">Home</a>
+    <a href="#ranks">Ranks</a>
+    <a href="#rules">Rules</a>
+    <a href="https://discord.gg/ZTVQKX5F9P" target="_blank">Discord</a>
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <!-- ADD YOUR LOGO FILE -->
+    <!-- FILE NAME MUST BE logo.png -->
+    <img src="logo.png" class="logo">
+
+    <div class="hero-title">StarMc</div>
+
+    <div class="hero-text">
+        A CRAZY SMP BY VIRAT
+    </div>
+
+    <div class="server-boxes">
+
+        <!-- IP -->
+
+        <div class="box">
+
+            <h2>SERVER IP</h2>
+
+            <p>
+                getting-cursor.gl.joinmc.link
+            </p>
+
+            <button onclick="copyIP()">
+                Copy IP
+            </button>
+
+        </div>
+
+        <!-- DISCORD -->
+
+        <div class="box">
+
+            <h2>
+
+                <img
+                src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png"
+                style="width:30px;vertical-align:middle;margin-right:10px;">
+
+                JOIN DISCORD
+
+            </h2>
+
+            <p>
+                Purchase ranks and get support from our staff team.
+            </p>
+
+            <a href="https://discord.gg/ZTVQKX5F9P" target="_blank">
+                <button>
+                    Join Discord
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- RANKS -->
+
+<section class="section" id="ranks">
+
+    <div class="section-title">
+        STARMC RANKS
+    </div>
+
+    <div class="cards">
+
+        <!-- DEMON -->
+
+        <div class="card">
+
+            <div class="rank-top">
+                <h3>DEMON</h3>
+                <div class="price">₹49</div>
+            </div>
+
+            <div class="rank-content">
+
+                <!-- FILE NAME MUST BE demonprefix.png -->
+                <img src="./demonprefix.png" class="rank-img">
+
+                <ul>
+                    <li>Custom Prefix</li>
+                    <li>Up to 3 Auction Listings</li>
+                    <li>Up to 3 Homes</li>
+                    <li>24/7 Support by Owner</li>
+                    <li>DEMON Rank in Discord Server</li>
+                    <li>Exclusive Aqua Chat Color</li>
+                    <li>Special Rank Commands</li>
+                </ul>
+
+                <button class="buy-btn"
+                onclick="buyRank()">
+                    Purchase Rank
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- KING -->
+
+        <div class="card">
+
+            <div class="rank-top">
+                <h3>KING</h3>
+                <div class="price">₹99</div>
+            </div>
+
+            <div class="rank-content">
+
+                <!-- FILE NAME MUST BE kingprefix.png -->
+                <img src="./kingprefix.png" class="rank-img">
+
+                <ul>
+                    <li>Custom Prefix</li>
+                    <li>Up to 5 Auction Listings</li>
+                    <li>Up to 5 Homes</li>
+                    <li>24/7 Support by Owner</li>
+                    <li>KING Rank in Discord Server</li>
+                    <li>Priority Queue Access</li>
+                    <li>Exclusive KING Perks</li>
+                </ul>
+
+                <button class="buy-btn"
+                onclick="buyRank()">
+                    Purchase Rank
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MEDIA -->
+
+        <div class="card">
+
+            <div class="rank-top">
+                <h3>MEDIA</h3>
+                <div class="price">FREE</div>
+            </div>
+
+            <div class="rank-content">
+
+                <!-- FILE NAME MUST BE mediaprefix.png -->
+                <img src="./mediaprefix.png" class="rank-img">
+
+                <ul>
+                    <li>Minimum 2 Videos on StarMc</li>
+                    <li>100+ Views on Long Videos</li>
+                    <li>500+ Views on Shorts</li>
+                    <li>Up to 10 Auction Listings</li>
+                    <li>Up to 10 Homes</li>
+                    <li>24/7 Support by Owner</li>
+                    <li>MEDIA Rank in Discord Server</li>
+                </ul>
+
+                <button class="buy-btn"
+                onclick="buyRank()">
+                    Apply For MEDIA
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- RULES -->
+
+<section class="section" id="rules">
+
+    <div class="section-title">
+        SERVER RULES
+    </div>
+
+    <div class="rules-box">
+
+        <ul>
+            <li>✔ No Cursing or Toxicity</li>
+            <li>✔ No Scamming Players</li>
+            <li>✔ No Hacks or Cheat Clients</li>
+            <li>✔ No X-Ray Allowed</li>
+            <li>✔ No Duping or Exploits</li>
+            <li>✔ Respect All Players and Staff</li>
+            <li>✔ No Spamming in Chat</li>
+            <li>✔ No Advertising Other Servers</li>
+            <li>✔ Have Fun and Enjoy StarMc</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    <h2>How To Purchase Ranks?</h2>
+
+    <p>
+        Join our Discord Server → Go to <b>#buy-ranks</b> →
+        Open a ticket → Purchase your rank.
+    </p>
+
+</div>
+
+<script>
+
+function copyIP(){
+
+    navigator.clipboard.writeText(
+        "getting-cursor.gl.joinmc.link"
+    );
+
+    alert("IP Copied!");
+}
+
+function buyRank(){
+
+    window.open(
+        "https://discord.gg/ZTVQKX5F9P",
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
